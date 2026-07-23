@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rinny Squishy 💗</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:"Arial",sans-serif;
+}
+
+body{
+    background:#fff7fb;
+    color:#555;
+}
+
+
+header{
+
+    background:#ffd6e8;
+    padding:20px;
+    position:sticky;
+    top:0;
+    z-index:10;
+
+}
+
+
+nav{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    max-width:1200px;
+    margin:auto;
+
+}
+
+
+.logo{
+
+    color:#df6094;
+    font-size:28px;
+    font-weight:bold;
+
+}
+
+
+nav a{
+
+    text-decoration:none;
+    margin:10px;
+    color:#666;
+
+}
+
+
+.hero{
+
+    text-align:center;
+    padding:80px 20px;
+    background:#ffeaf3;
+
+}
+
+
+.hero h1{
+
+    font-size:45px;
+    color:#df6094;
+
+}
+
+
+.hero button,
+.product button{
+
+    margin-top:15px;
+    background:#f58bb6;
+    color:white;
+    border:0;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+
+}
+
+
+section{
+
+    padding:60px 8%;
+
+}
+
+
+h2{
+
+    text-align:center;
+    color:#df6094;
+    margin-bottom:30px;
+
+}
+
+
+/*สินค้า*/
+
+.products{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+
+}
+
+
+.card{
+
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px #f5d6e4;
+
+}
+
+
+.card img{
+
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+
+}
+
+
+.price{
+
+    color:#ff6699;
+    font-weight:bold;
+    margin:10px;
+
+}
+
+
+
+/*ตะกร้า*/
+
+.cart{
+
+    background:#fff0f7;
+    border-radius:20px;
+}
+
+
+.cart-item{
+
+    background:white;
+    padding:15px;
+    margin:10px;
+    border-radius:15px;
+
+}
+
+
+
+.review{
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+
+}
+
+
+.review div{
+
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    width:250px;
+
+}
+
+
+.contact{
+
+    text-align:center;
+
+}
+
+
+
+footer{
+
+    background:#ffd6e8;
+    padding:30px;
+    text-align:center;
+
+}
+
+
+
+@media(max-width:700px){
+
+.products{
+
+grid-template-columns:1fr;
+
+}
+
+
+nav{
+
+flex-direction:column;
+
+}
+
+
+.hero h1{
+
+font-size:32px;
+
+}
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav>
+
+<div class="logo">
+Rinny Squishy 💗
+</div>
+
+
+<div>
+
+<a href="#home">หน้าแรก</a>
+<a href="#products">สินค้า</a>
+<a href="#cart">ตะกร้า</a>
+<a href="#contact">ติดต่อ</a>
+
+</div>
+
+</nav>
+
+</header>
+
+
+
+<section class="hero" id="home">
+
+<h1>
+ร้านสกุชชี่ Rinny Squishy 🎀
+</h1>
+
+<p>
+สกุชชี่นุ่มนิ่ม น่ารัก คัดคุณภาพเพื่อทุกคน
+</p>
+
+<button onclick="alert('ยินดีต้อนรับสู่ Rinny Squishy 💗')">
+เข้าชมร้าน
+</button>
+
+</section>
+
+
+
+
+<section id="products">
+
+<h2>
+สินค้าแนะนำ 🛍️
+</h2>
+
+
+<div class="products">
+
+
+<div class="card">
+
+<img src="https://via.placeholder.com/300">
+
+<h3>
+ขนมปังสกุชชี่
+</h3>
+
+<p>
+นุ่ม บีบเพลิน
+</p>
+
+<p class="price">
+99 บาท
+</p>
+
+<button onclick="addCart('ขนมปังสกุชชี่',99)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+
+
+
+<div class="card">
+
+<img src="https://via.placeholder.com/300">
+
+<h3>
+หมีสกุชชี่
+</h3>
+
+<p>
+น่ารักเหมาะกับสะสม
+</p>
+
+<p class="price">
+129 บาท
+</p>
+
+<button onclick="addCart('หมีสกุชชี่',129)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<img src="https://via.placeholder.com/300">
+
+<h3>
+สตรอว์เบอร์รี่สกุชชี่
+</h3>
+
+<p>
+กลิ่นหอม สีสวย
+</p>
+
+<p class="price">
+89 บาท
+</p>
+
+<button onclick="addCart('สตรอว์เบอร์รี่สกุชชี่',89)">
+เพิ่มลงตะกร้า
+</button>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+<section id="cart" class="cart">
+
+<h2>
+🛒 ตะกร้าสินค้า
+</h2>
+
+
+<div id="cartList">
+
+ยังไม่มีสินค้า
+
+</div>
+
+
+<h3>
+รวมราคา :
+<span id="total">
+0
+</span>
+บาท
+</h3>
+
+
+</section>
+
+
+
+
+<section>
+
+<h2>
+⭐ รีวิวลูกค้า
+</h2>
+
+
+<div class="review">
+
+<div>
+⭐⭐⭐⭐⭐
+<br>
+สินค้าน่ารักมาก ส่งเร็ว
+</div>
+
+
+<div>
+⭐⭐⭐⭐⭐
+<br>
+แพ็กของดีมาก
+</div>
+
+
+<div>
+⭐⭐⭐⭐⭐
+<br>
+ชอบมาก จะซื้ออีก
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+<section id="contact" class="contact">
+
+<h2>
+ติดต่อร้าน 💌
+</h2>
+
+<p>
+Facebook : Rinny Squishy
+</p>
+
+<p>
+Instagram : @rinnysquishy
+</p>
+
+<p>
+Line : @rinnysquishy
+</p>
+
+
+</section>
+
+
+
+
+<footer>
+
+© 2026 Rinny Squishy 💗
+
+</footer>
+
+
+
+
+<script>
+
+
+let cart=[];
+
+
+function addCart(name,price){
+
+
+cart.push({
+
+name:name,
+price:price
+
+});
+
+
+showCart();
+
+
+}
+
+
+
+function showCart(){
+
+
+let box=document.getElementById("cartList");
+
+let total=0;
+
+
+if(cart.length==0){
+
+box.innerHTML="ยังไม่มีสินค้า";
+
+}
+
+
+else{
+
+
+box.innerHTML="";
+
+
+cart.forEach(item=>{
+
+
+box.innerHTML +=
+
+`
+<div class="cart-item">
+
+${item.name}
+<br>
+${item.price} บาท
+
+</div>
+`;
+
+
+total += item.price;
+
+
+});
+
+
+}
+
+
+document.getElementById("total").innerHTML=total;
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
